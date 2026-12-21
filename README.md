@@ -25,3 +25,9 @@ Run `python3 -m http.server 8000` here and open <http://localhost:8000>. The tes
 The home illustration is the existing Goaldiator app banner, reused without edits at the project owner’s direction. The mobile gallery shows the three unaltered App Store screenshots without overlap. The official French Apple download badge is unmodified. Keep any future standalone likeness or club-mark artwork out of the landing page unless cleared for promotional use.
 
 Goaldiator.com
+
+## Homepage editorial and cache checks
+
+- The play guide uses two existing Goaldiator app illustrations: `frontend/public/editorial/mercato-goat-bargains.webp` and `frontend/public/editorial/jerseys/badfaith.webp` in the game repository. The mercato art is resized and compressed without cropping; the transparent jersey is copied unmodified. Keep these as original mascot artwork; do not infer endorsement or expand use to unrelated artwork. The matchday vignette is fictional.
+- The homepage now links to `site-v2.css`. Keep the old stylesheet available for older cached HTML, and version the filename when layout and markup change together.
+- The smoke test checks the light body, all illustrations and screenshots, the how-to and matchday copy, scrollable mobile screens, and the download links. For post-deploy verification, run `GOALDIATOR_URL=https://bartendly.github.io/goaldiator-site/ node smoke.mjs`.

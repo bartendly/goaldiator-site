@@ -11,14 +11,14 @@
   <meta property="og:description" content="Le foot. La gloire. La mauvaise foi.">
   <link rel="icon" href="assets/icon.webp" type="image/webp">
   <link rel="preload" href="assets/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site-v2.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="brand" href="#top" aria-label="Goaldiator, accueil"><img src="assets/icon.webp" alt="" width="44" height="44"> <span>Goaldiator</span></a>
-      <nav aria-label="Navigation principale"><a href="#jeu">Le jeu</a></nav>
+      <nav aria-label="Navigation principale"><a href="#regles">Comment jouer</a><a href="#jeu">Le jeu</a></nav>
     </div>
   </header>
   <main id="main">
@@ -28,14 +28,56 @@
     <section class="wrap intro" aria-labelledby="titre">
       <div>
         <h1 id="titre">Fantasy football entre amis</h1>
-        <p class="dek">Créez votre championnat, jouez le mercato et composez votre onze. <strong>On reste amis. En théorie.</strong></p>
+        <p class="dek">Créez votre ligue entre amis. Recrutez vos joueurs, alignez votre onze et affrontez vos potes chaque journée. <strong>Les performances sont réelles. La mauvaise foi aussi.</strong></p>
       </div>
-      <div class="actions">
+      <div class="actions" id="jouer">
         <a class="store" href="https://apps.apple.com/app/goaldiator/id6846737903">
           <img src="assets/app-store-fr.svg" width="158" height="50" alt="Télécharger dans l’App Store">
         </a>
         <a class="web" href="https://http--goaldiator--wlzdp4jtjgjw.code.run/">Jouer sur le web <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
       </div>
+    </section>
+    <section class="wrap rules" id="regles" aria-labelledby="regles-titre">
+      <div class="section-lead">
+        <p class="eyebrow">Le principe</p>
+        <h2 id="regles-titre">Comment ça se joue&nbsp;?</h2>
+        <p>Créez votre propre championnat, mais jouez avec les performances du vrai foot. Vous ne regarderez plus les mêmes matchs le dimanche.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-index" aria-hidden="true">01</span>
+          <div class="step-copy">
+            <h3>Montez votre ligue</h3>
+            <p>Créez un championnat privé et invitez vos amis. Chacun prend les commandes de son équipe.</p>
+            <p class="aside">On reste amis. En théorie.</p>
+          </div>
+        </li>
+        <li class="step step-art step-mercato">
+          <span class="step-index" aria-hidden="true">02</span>
+          <div class="step-copy">
+            <h3>Faites votre mercato</h3>
+            <p>Recrutez de vrais joueurs aux enchères à l’aveugle, puis composez votre onze avant la journée. À vous de choisir entre la valeur sûre et celui que personne n’a vu venir.</p>
+            <p class="aside">Celui que personne ne voulait&nbsp;? Lundi, tout le monde l’avait repéré.</p>
+          </div>
+          <img class="editorial" src="assets/mercato-editorial.webp" width="560" height="700" alt="" decoding="async">
+        </li>
+        <li class="step">
+          <span class="step-index" aria-hidden="true">03</span>
+          <div class="step-copy">
+            <h3>Jouez chaque journée</h3>
+            <p>À chaque journée, votre équipe affronte celle d’un ami. Les notes tirées des vrais matchs et vos choix tactiques comptent dans le score Goaldiator. Les buts du jeu ne sont pas simplement recopiés du vrai score.</p>
+            <p class="aside">Si vous gagnez, c’est tactique. Si vous perdez, c’est le calendrier.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="wrap touchline" aria-labelledby="touchline-titre">
+      <div>
+        <p class="eyebrow">Une journée ordinaire</p>
+        <h2 id="touchline-titre">Le dimanche, tout peut basculer.</h2>
+        <p>Ton attaquant vedette ne marque pas. Le défenseur que ton pote a recruté pour trois fois rien, si. Lundi, il appelle ça du flair.</p>
+      </div>
+      <img class="editorial kit" src="assets/badfaith-editorial.webp" width="362" height="362" alt="" loading="lazy" decoding="async">
     </section>
     <section class="wrap how" id="jeu" aria-labelledby="jeu-titre">
       <div class="gallery-head">
@@ -59,6 +101,14 @@
           <p>Le classement est formel. Les excuses aussi.</p>
         </figure>
       </div>
+    </section>
+    <section class="wrap kickoff" aria-labelledby="kickoff-titre">
+      <div>
+        <p class="eyebrow">À vous de jouer</p>
+        <h2 id="kickoff-titre">Qui ouvre la ligue&nbsp;?</h2>
+        <p>Goaldiator est gratuit sur iPhone et sur le web. Il ne reste plus qu’à réunir les futurs mauvais perdants.</p>
+      </div>
+      <a class="kickoff-link" href="#jouer">Lancer les hostilités <span aria-hidden="true">↑</span></a>
     </section>
   </main>
   <footer class="wrap foot">
