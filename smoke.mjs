@@ -22,7 +22,8 @@ try {
   const targets=await (await fetch(endpoint+"/json/list")).json();
   ws=new WebSocket(targets.find(t=>t.type==="page").webSocketDebuggerUrl);
   await once(ws,"open");
-  const entry = process.env.GOALDIATOR_URL || new URL("./index.html",import.meta.url).href;
+  const entry = process.env.GOALDIATOR_URL || new URL(process.env.GOALDIATOR_LANG === "en" ? "./en/index.html" : "./index.html",import.meta.url).href;
+  const english = process.env.GOALDIATOR_LANG === "en";
   let seq=0; const pending=new Map(), listeners=new Map();
   ws.addEventListener("message",ev=>{
     const m=JSON.parse(ev.data);
@@ -54,7 +55,7 @@ try {
       const fullScreens=[...rail.querySelectorAll("img")].length===3 && [...rail.querySelectorAll("img")].every(i=>Math.abs(i.naturalWidth/i.naturalHeight-i.clientWidth/i.clientHeight)<0.02);
       const story=document.querySelector(".touchline");
       const art=[...document.querySelectorAll(".editorial")];
-      const guide=document.querySelectorAll(".steps li").length===3 && !!story?.innerText.includes("il appelle ça du flair") && art.length===2 &&
+      const guide=document.querySelectorAll(".steps li").length===3 && !!story?.innerText.includes(${JSON.stringify(english ? "calling it a masterstroke" : "il appelle ça du flair")}) && art.length===2 &&
         art.every(i=>i.naturalWidth===Number(i.width) || Math.abs(i.naturalWidth/i.naturalHeight-i.clientWidth/i.clientHeight)<0.02);
       const light=getComputedStyle(document.body).backgroundColor==="rgb(255, 255, 255)";
       const versionedStyle=[...document.styleSheets].some(s=>s.href?.endsWith("/site-v2.css"));
@@ -62,7 +63,7 @@ try {
       images:document.images.length,font:document.fonts.check('800 32px "Barlow Condensed"'),skipFocus,
       section:!visible||location.hash==="#jeu",
       anchors:links.filter(a=>a.getAttribute("href").startsWith("#")).every(a=>document.getElementById(a.hash.slice(1))),
-      badge:document.querySelectorAll('a.store img[src="assets/app-store-fr.svg"]').length,
+      badge:document.querySelectorAll('a.store img[src$="app-store-${english ? 'en' : 'fr'}.svg"]').length,
       store:links.filter(a=>a.href==="https://apps.apple.com/app/goaldiator/id6846737903").length,
       web:links.filter(a=>a.href==="https://http--goaldiator--wlzdp4jtjgjw.code.run/").length,
       privacy:links.filter(a=>a.href==="https://http--goaldiator--wlzdp4jtjgjw.code.run/privacy").length};
