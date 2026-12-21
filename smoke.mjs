@@ -47,7 +47,10 @@ try {
       const desktopNav=document.querySelector("nav a[href='#jeu']");
       const visible=getComputedStyle(desktopNav).display!=="none";
       if(visible)desktopNav.click();
-      return {width:innerWidth,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,
+      const rail=document.querySelector(".gallery");
+      const railIsCorrect=innerWidth<691 ? rail.scrollWidth>rail.clientWidth : rail.scrollWidth===rail.clientWidth;
+      const fullScreens=[...rail.querySelectorAll("img")].length===3 && [...rail.querySelectorAll("img")].every(i=>Math.abs(i.naturalWidth/i.naturalHeight-i.clientWidth/i.clientHeight)<0.02);
+      return {railIsCorrect,fullScreens,width:innerWidth,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,
       images:document.images.length,font:document.fonts.check('800 32px "Barlow Condensed"'),skipFocus,
       section:!visible||location.hash==="#jeu",
       anchors:links.filter(a=>a.getAttribute("href").startsWith("#")).every(a=>document.getElementById(a.hash.slice(1))),
@@ -57,7 +60,7 @@ try {
       privacy:links.filter(a=>a.href==="https://http--goaldiator--wlzdp4jtjgjw.code.run/privacy").length};
     })()`});
     if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));
-    assert.deepEqual(r.result.value,{width,overflow:false,images:5,font:true,skipFocus:true,section:true,anchors:true,badge:1,store:1,web:1,privacy:1});
+    assert.deepEqual(r.result.value,{railIsCorrect:true,fullScreens:true,width,overflow:false,images:6,font:true,skipFocus:true,section:true,anchors:true,badge:1,store:1,web:1,privacy:1});
     console.log(`${width}px: layout, artwork, keyboard skip, anchors, and CTAs verified`);
   }
 } finally {

@@ -22,42 +22,42 @@
     </div>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="titre">
-      <div class="hero-copy">
-        <p class="kicker"><span aria-hidden="true"></span> Fantasy football entre amis</p>
-        <h1 id="titre">Le foot. La gloire.<br>La mauvaise foi.</h1>
-        <p class="dek">Créez votre championnat entre amis. Recrutez vos joueurs au mercato, composez votre onze et jouez chaque journée pour le classement.</p>
-        <div class="actions">
-          <a class="store" href="https://apps.apple.com/app/goaldiator/id6846737903">
-            <img src="assets/app-store-fr.svg" width="158" height="50" alt="Télécharger dans l’App Store">
-          </a>
-          <a class="web" href="https://http--goaldiator--wlzdp4jtjgjw.code.run/">Jouer sur le web <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
-        </div>
-        <p class="fine">Gratuit · Championnats privés</p>
+    <figure class="wrap app-banner">
+      <img src="assets/goaldiator-wide.webp" width="1050" height="288" fetchpriority="high" alt="Bannière illustrée de Goaldiator : des footballeurs autour d’un trône, dans un stade. Le foot. La gloire. La mauvaise foi.">
+    </figure>
+    <section class="wrap intro" aria-labelledby="titre">
+      <div>
+        <h1 id="titre">Fantasy football entre amis</h1>
+        <p class="dek">Créez votre championnat, jouez le mercato et composez votre onze. <strong>On reste amis. En théorie.</strong></p>
       </div>
-      <figure class="product">
-        <div class="product-head"><span class="product-title">Dans le jeu</span><span class="product-label">Captures de l’application</span></div>
-        <div class="screens">
-          <img class="screen score" src="assets/classement.webp" width="300" height="652" alt="Écran du classement avec les clubs d’un championnat Goaldiator" fetchpriority="high">
-          <img class="screen lineup" src="assets/match.webp" width="300" height="652" alt="Écran de match Goaldiator avec les équipes sur le terrain">
-        </div>
-      </figure>
+      <div class="actions">
+        <a class="store" href="https://apps.apple.com/app/goaldiator/id6846737903">
+          <img src="assets/app-store-fr.svg" width="158" height="50" alt="Télécharger dans l’App Store">
+        </a>
+        <a class="web" href="https://http--goaldiator--wlzdp4jtjgjw.code.run/">Jouer sur le web <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      </div>
     </section>
     <section class="wrap how" id="jeu" aria-labelledby="jeu-titre">
-      <h2 id="jeu-titre">Comment on joue</h2>
-      <ol class="steps">
-        <li><span class="no" aria-hidden="true">01</span><div><h3>Invitez vos amis</h3><p>Créez un championnat privé et retrouvez-vous dans le même classement.</p></div></li>
-        <li><span class="no" aria-hidden="true">02</span><div><h3>Jouez le mercato</h3><p>Repérez vos joueurs et faites vos offres sans les montrer à vos rivaux.</p></div></li>
-        <li><span class="no" aria-hidden="true">03</span><div><h3>Composez votre onze</h3><p>Choisissez vos titulaires et votre banc, puis suivez le score de chaque journée.</p></div></li>
-      </ol>
-    </section>
-    <section class="wrap feature" aria-labelledby="mercato-titre">
-      <figure><img src="assets/mercato.webp" width="300" height="652" loading="lazy" alt="Catalogue des joueurs Goaldiator, avec les filtres par championnat et par poste"></figure>
-      <div>
-        <p class="kicker"><span aria-hidden="true"></span> Le mercato</p>
-        <h2 id="mercato-titre">À vous de dénicher la bonne affaire.</h2>
-        <p>Consultez les profils, les statistiques et les valeurs estimées. À vous de choisir entre le joueur que tout le monde veut et celui que personne n’a vu venir.</p>
-        <a class="web" href="#top">Revenir en haut <span aria-hidden="true">↑</span></a>
+      <div class="gallery-head">
+        <h2 id="jeu-titre">Dans le jeu</h2>
+        <p class="swipe" id="gallery-instructions">Faites défiler <span aria-hidden="true">→</span></p>
+      </div>
+      <div class="gallery" tabindex="0" role="region" aria-label="Trois captures du jeu" aria-describedby="gallery-instructions">
+        <figure>
+          <figcaption><h3>Mercato</h3></figcaption>
+          <img src="assets/mercato.webp" width="300" height="652" alt="Catalogue des joueurs avec filtres par championnat et par poste">
+          <p>Les bonnes affaires, c’est avant que les autres les repèrent.</p>
+        </figure>
+        <figure>
+          <figcaption><h3>Match</h3></figcaption>
+          <img src="assets/match.webp" width="300" height="652" alt="Écran de match affichant les deux équipes, les notes et le score">
+          <p>Onze titulaires. Zéro excuse. Enfin, presque.</p>
+        </figure>
+        <figure>
+          <figcaption><h3>Classement</h3></figcaption>
+          <img src="assets/classement.webp" width="300" height="652" alt="Classement d’un championnat privé Goaldiator">
+          <p>Le classement est formel. Les excuses aussi.</p>
+        </figure>
       </div>
     </section>
   </main>
