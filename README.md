@@ -18,4 +18,7 @@ Run `python3 -m http.server 8000` here and open <http://localhost:8000>. The tes
 ## Artwork
 
 - The icon and three app screenshots are public preview assets from [Goaldiator's Apple listing](https://apps.apple.com/app/goaldiator/id6846737903). They show app screens, not live standings. Do not add separately sourced league logos or footballer illustrations to the marketing art.
-- Hero: original vector illustration, fictional coach and no club marks. Self-hosted Barlow Condensed under its SIL Open Font License (see assets/OFL-Barlow.txt).
+- Redesign: light interface inspired by the current native app, with its approved public App Store screenshots. The fictional vector coach has been removed. Apple’s official French download badge is served unmodified from the Apple Media Services asset. No standalone footballer likenesses were republished.
+- Self-hosted Barlow Condensed under its SIL Open Font License (see assets/OFL-Barlow.txt).
+
+The home illustration is the existing Goaldiator app banner, reused without edits at the project owner’s direction. The mobile gallery shows the three unaltered App Store screenshots without overlap. The official French Apple download badge is unmodified. Keep any future standalone likeness or club-mark artwork out of the landing page unless cleared for promotional use.
