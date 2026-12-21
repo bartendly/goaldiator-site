@@ -22,6 +22,7 @@ try {
   const targets=await (await fetch(endpoint+"/json/list")).json();
   ws=new WebSocket(targets.find(t=>t.type==="page").webSocketDebuggerUrl);
   await once(ws,"open");
+  const entry = process.env.GOALDIATOR_URL || new URL("./index.html",import.meta.url).href;
   let seq=0; const pending=new Map(), listeners=new Map();
   ws.addEventListener("message",ev=>{
     const m=JSON.parse(ev.data);
@@ -36,7 +37,8 @@ try {
   for(const width of [320,390,768,1440]){
     await call("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
     const loaded=event("Page.loadEventFired");
-    await call("Page.navigate",{url:new URL("./index.html",import.meta.url).href+"?width="+width});
+    const url=new URL(entry); url.searchParams.set("width",width); url.searchParams.set("qa",Date.now());
+    await call("Page.navigate",{url:url.href});
     await loaded;
     const r=await call("Runtime.evaluate",{awaitPromise:true,returnByValue:true,expression:`(async()=>{
       await Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}));
@@ -50,7 +52,13 @@ try {
       const rail=document.querySelector(".gallery");
       const railIsCorrect=innerWidth<691 ? rail.scrollWidth>rail.clientWidth : rail.scrollWidth===rail.clientWidth;
       const fullScreens=[...rail.querySelectorAll("img")].length===3 && [...rail.querySelectorAll("img")].every(i=>Math.abs(i.naturalWidth/i.naturalHeight-i.clientWidth/i.clientHeight)<0.02);
-      return {railIsCorrect,fullScreens,width:innerWidth,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,
+      const story=document.querySelector(".touchline");
+      const art=[...document.querySelectorAll(".editorial")];
+      const guide=document.querySelectorAll(".steps li").length===3 && !!story?.innerText.includes("il appelle ça du flair") && art.length===2 &&
+        art.every(i=>i.naturalWidth===Number(i.width) || Math.abs(i.naturalWidth/i.naturalHeight-i.clientWidth/i.clientHeight)<0.02);
+      const light=getComputedStyle(document.body).backgroundColor==="rgb(255, 255, 255)";
+      const versionedStyle=[...document.styleSheets].some(s=>s.href?.endsWith("/site-v2.css"));
+      return {guide,light,versionedStyle,railIsCorrect,fullScreens,width:innerWidth,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,
       images:document.images.length,font:document.fonts.check('800 32px "Barlow Condensed"'),skipFocus,
       section:!visible||location.hash==="#jeu",
       anchors:links.filter(a=>a.getAttribute("href").startsWith("#")).every(a=>document.getElementById(a.hash.slice(1))),
@@ -60,7 +68,7 @@ try {
       privacy:links.filter(a=>a.href==="https://http--goaldiator--wlzdp4jtjgjw.code.run/privacy").length};
     })()`});
     if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));
-    assert.deepEqual(r.result.value,{railIsCorrect:true,fullScreens:true,width,overflow:false,images:6,font:true,skipFocus:true,section:true,anchors:true,badge:1,store:1,web:1,privacy:1});
+    assert.deepEqual(r.result.value,{guide:true,light:true,versionedStyle:true,railIsCorrect:true,fullScreens:true,width,overflow:false,images:8,font:true,skipFocus:true,section:true,anchors:true,badge:1,store:1,web:1,privacy:1});
     console.log(`${width}px: layout, artwork, keyboard skip, anchors, and CTAs verified`);
   }
 } finally {
